@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+outputs/logs/*
+outputs/checkpoints/*
+outputs/metrics/*
+outputs/plots/*
+!outputs/logs/.gitkeep
+!outputs/checkpoints/.gitkeep
+!outputs/metrics/.gitkeep
+!outputs/plots/.gitkeep

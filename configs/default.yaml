@@ -1,0 +1,40 @@
+seed: 7
+runtime:
+  steps: 1000
+  checkpoint_every: 250
+  checkpoint_path: outputs/checkpoints/demo_checkpoint.pkl
+  metrics_path: outputs/metrics/demo_metrics.json
+  log_every: 50
+stream:
+  kind: synthetic
+  feature_dim: 24
+  anomaly_probability: 0.02
+  regime_switch_probability: 0.01
+  drift_scale: 0.01
+  jump_scale: 3.0
+encoding:
+  output_dim: 256
+  top_k: 16
+  bucket_count: 8
+normalization:
+  epsilon: 0.000001
+  decay: 0.02
+temporal:
+  decay: 0.002
+  min_count: 1.0
+  max_edges: 20000
+  horizon: 1
+  smoothing: 0.2
+hierarchy:
+  layers: 2
+  summary_dim: 16
+signals:
+  surprise_window: 100
+  anomaly_z: 2.8
+  regime_persistence: 8
+api:
+  host: 0.0.0.0
+  port: 8010
+dashboard:
+  enabled: true
+  refresh_every: 20

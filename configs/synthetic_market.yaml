@@ -1,0 +1,40 @@
+seed: 23
+runtime:
+  steps: 900
+  checkpoint_every: 200
+  checkpoint_path: outputs/checkpoints/synthetic_market_checkpoint.pkl
+  metrics_path: outputs/metrics/synthetic_market_metrics.json
+  log_every: 50
+stream:
+  kind: synthetic_market
+  feature_dim: 13
+  anomaly_probability: 0.02
+  regime_switch_probability: 0.01
+  drift_scale: 0.01
+  jump_scale: 2.5
+encoding:
+  output_dim: 192
+  top_k: 12
+  bucket_count: 10
+normalization:
+  epsilon: 0.000001
+  decay: 0.02
+temporal:
+  decay: 0.002
+  min_count: 1.0
+  max_edges: 12000
+  horizon: 1
+  smoothing: 0.2
+hierarchy:
+  layers: 2
+  summary_dim: 12
+signals:
+  surprise_window: 100
+  anomaly_z: 2.7
+  regime_persistence: 8
+api:
+  host: 0.0.0.0
+  port: 8013
+dashboard:
+  enabled: true
+  refresh_every: 20
